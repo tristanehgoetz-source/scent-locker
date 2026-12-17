@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 · 2026-12-17
+
+- Replaced illustrative packaging with 26 local edition-matched photographs and a gold botanical fallback. Preserved the existing layouts and colour themes.
+- Added per-photo attribution, optimized WebP variants, lazy thumbnails, image failure handling and bounded offline caching.
+- Added optional private photos in the existing fragrance editor and backups. Preserved database and document version 1.
+- Added image, failure, backup and offline regression tests. Resolved an intermittent dialog timing issue in the stale-tab test.
+
 ## 1.0.0 · 2026-12-17
 
 First static, personal-use release. Browser data schema and backup format both begin at version 1.

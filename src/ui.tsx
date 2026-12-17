@@ -1,3 +1,4 @@
+import { Photo } from "./photos";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import {
   Heart,
@@ -9,14 +10,7 @@ import {
   Check,
   ArrowUpRight,
 } from "lucide-react";
-import {
-  type Data,
-  type Item,
-  type P,
-  type Wear,
-  type Prefs,
-  starters,
-} from "./model";
+import { type Data, type Item, type P, type Wear, type Prefs } from "./model";
 import { after } from "./library";
 export type Pane = {
   kind:
@@ -234,41 +228,23 @@ export function Link({ url, children }: { url: string; children: ReactNode }) {
 export function Empty({ children }: { children: ReactNode }) {
   return <div className="empty">{children}</div>;
 }
-export function Art({ p }: { p: P }) {
-  const j = starters.indexOf(p.id);
-  if (j >= 0)
-    return (
-      <img
-        className="art"
-        src={"./bottle" + j + ".webp"}
-        alt={p.name + " · illustrative artwork"}
-      />
-    );
-  const n = [...(p.brand + p.name)].reduce((s, c) => s + c.charCodeAt(0), 0);
+export function Art({
+  p,
+  hero,
+  thumbnail,
+}: {
+  p: P;
+  hero?: boolean;
+  thumbnail?: boolean;
+}) {
+  const { d } = useApp();
   return (
-    <div
-      className="art fallback"
-      style={{
-        background:
-          "radial-gradient(ellipse at 60% 40%,hsl(" +
-          [28, 148, 192, 335, 13, 245][n % 6] +
-          " 28% 33%),#101915 90%)",
-      }}
-    >
-      <svg viewBox="0 0 160 180" aria-hidden>
-        <path d="M61 12h38v24H61zM70 36v11h20V36M47 55h66M47 148h66" />
-        <rect
-          x={30 + (n % 13)}
-          y="47"
-          rx={3 + (n % 26)}
-          width={100 - 2 * (n % 13)}
-          height="110"
-        />
-        <text x="80" y="118">
-          {p.brand.charAt(0)}
-        </text>
-      </svg>
-    </div>
+    <Photo
+      p={p}
+      hero={hero}
+      thumbnail={thumbnail}
+      personal={d.items[p.id]?.photo}
+    />
   );
 }
 export function Fav({ p }: { p: P }) {
@@ -319,7 +295,7 @@ export function Row({
   return (
     <div className="product">
       <button onClick={on || (() => open({ kind: "profile", id: p.id }))}>
-        <Art p={p} />
+        <Art p={p} thumbnail />
         <div>
           <small>{p.brand}</small>
           <h3>{p.name}</h3>

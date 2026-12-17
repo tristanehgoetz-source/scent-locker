@@ -1,3 +1,4 @@
+import { photoCount } from "./photos";
 import { useState, useEffect } from "react";
 import { ChevronRight, Download, MapPin, RefreshCcw } from "lucide-react";
 import { useApp, Field, Save, Link, num, val } from "./ui";
@@ -174,8 +175,8 @@ export function Settings() {
       <h3>Personal data</h3>
       <p>
         Your locker lives in this browser. Export regularly, especially before
-        clearing storage or changing devices. The backup includes saved location
-        and private notes.
+        clearing storage or changing devices. The backup includes saved locations,
+        private notes and personal bottle photos.
       </p>
       <button className="outline" onClick={download}>
         <Download />
@@ -211,7 +212,7 @@ export function Settings() {
         </button>
       </details>
       <hr />
-      <h3>Scent Locker · 1.0.0</h3>
+      <h3>Scent Locker · 1.1.0</h3>
       <p role="status">
         {offline ? "Ready offline" : "Offline cache not ready"} ·{" "}
         {update ? "Update ready" : status || "No pending update"}
@@ -260,7 +261,8 @@ export function Settings() {
           starter list. Profiles link to sources.
         </p>
         <p>
-          Original AI-generated illustrative bottle art. DM Sans and Cormorant
+          {photoCount} bottle photographs. See each profile for credits and
+          licence. A leaf marks editions without a photo. DM Sans and Cormorant
           Garamond (OFL), Lucide icons. Weather by{" "}
           <Link url="https://open-meteo.com/">Open-Meteo</Link> (CC BY 4.0),
           locations from GeoNames. <Link url="./NOTICE.txt">Full notices</Link>{" "}

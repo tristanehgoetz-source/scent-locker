@@ -1,3 +1,4 @@
+import { matchPhoto, PersonalPhoto } from "./photos";
 import { useState } from "react";
 import { Plus, Bookmark, Scale, PenLine } from "lucide-react";
 import {
@@ -18,7 +19,7 @@ import {
   dateLabel,
   money,
 } from "./ui";
-import { categories, now, uid, starters, type P, type Item } from "./model";
+import { categories, now, uid, type P, type Item } from "./model";
 import { stats, similar, mean, mood } from "./engine";
 import { after, material, norm } from "./library";
 import { blank } from "./editions";
@@ -100,10 +101,13 @@ export function Edit({ id }: { id?: string }) {
   const { d, get, put } = useApp(),
     i = id ? d.items[id] : undefined,
     p = id ? get(id) : blank;
+  const [photo, setPhoto] = useState(i?.photo),
+    [busy, setBusy] = useState(false);
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
+        if (busy) return;
         const f = new FormData(e.currentTarget);
         const list = (s: string) =>
           Array.from(
@@ -153,6 +157,7 @@ export function Edit({ id }: { id?: string }) {
           next,
           {
             owned: true,
+            photo,
             added: i?.added || now(),
             edited: JSON.stringify(next) !== JSON.stringify(p) || i?.edited,
             rating: num(f, "rating"),
@@ -189,6 +194,12 @@ export function Edit({ id }: { id?: string }) {
           value={p.gender}
         />
       </div>
+      <PersonalPhoto
+        photo={photo}
+        change={setPhoto}
+        busy={busy}
+        setBusy={setBusy}
+      />
       <details open={!id}>
         <summary>Fragrance details</summary>
         <div className="fields">
@@ -292,7 +303,7 @@ export function Edit({ id }: { id?: string }) {
           Estimates use recorded sprays only. Enter a price only if known.
         </p>
       </details>
-      <Save>Save fragrance</Save>
+      {busy ? <p>Preparing photo…</p> : <Save>Save fragrance</Save>}
     </form>
   );
 }
@@ -356,6 +367,7 @@ export function Profile({ id }: { id: string }) {
     p.notes.filter((n) => ![...p.top, ...p.heart, ...p.base].includes(n)),
   ];
   const avg = mean(ws.map((w) => w.hours));
+  const image = matchPhoto(p);
   return (
     <>
       <div className="intro">
@@ -476,8 +488,18 @@ export function Profile({ id }: { id: string }) {
         )}
         {p.reference && <Link url={p.reference}>Parfumo</Link>}
       </div>
-      {starters.includes(p.id) && (
-        <p>Bottle artwork is illustrative. Packaging may differ.</p>
+      {i?.photo ? (
+        <p>Your bottle photo · saved locally</p>
+      ) : image ? (
+        <p>
+          Photo · <Link url={image.source}>{image.credit}</Link> ·{" "}
+          <Link url={image.terms}>{image.license}</Link>
+        </p>
+      ) : (
+        <p>
+          No verified bottle photo for this edition.
+          {i?.owned ? " You can add your own in Edit." : ""}
+        </p>
       )}
       {i?.owned && (
         <>

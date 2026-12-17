@@ -6,7 +6,7 @@ An iPhone-first personal fragrance cabinet with five views, a searchable offline
 
 ## Run locally
 
-Use Node 24 and npm. The checked-in catalog, fonts and artwork need no separate downloads after package installation.
+Use Node 24 and npm. The checked-in catalog, fonts, photos and artwork need no separate downloads after package installation.
 
 ```sh
 npm ci
@@ -40,9 +40,10 @@ To recover the local development history from the optional Git bundle, run `git 
 
 - Home offers a suggestion and a carousel. Adjust picks shows every owned conventional fragrance and lists aftershaves separately. Set weather supports manual conditions, city search or an optional location fix. No location prompt appears on first launch.
 - Open Locker → Add fragrance for a catalog search or a custom entry. Tap the heart to set a favourite. Open a profile to edit, track a bottle, view sources, compare, mark interest or log wear.
+- Open Locker → fragrance → Edit → Bottle photo to add a photo of your own. Choose a JPEG, PNG or WebP up to 24 MB, or HEIC/HEIF where supported. The app saves a local JPEG up to 800 px. Remove it in the same panel to restore the catalog photo or the gold leaf. The bundled photos and thumbnails are local files. See the profile and Settings → Library & credits for the original sources.
 - Try “woody without vanilla” or “similar to Fahrenheit” in Discover. Global Explore includes all categories. Personal picks use only the enabled, categorized subset. A budget is a personal reference. External search results require independent verification.
 - In Journal, tap a wear to edit or delete it. Select a calendar day to filter. Tap a chart bar for its share or sample context. Lab experiments are independent of wear logs, so they do not consume sprays automatically.
-- Keep backups. Settings → Export backup saves an unencrypted JSON file including personal notes, saved product snapshots, settings, any saved coordinates, wishlist, observations and experiments. Import validates the file, shows counts and requires confirmation before replacing data. Back up first. Data stays in the browser and can be evicted or erased by browser or OS storage management. There is no cross-device sync or password recovery.
+- Keep backups. Settings → Export backup saves an unencrypted JSON file including personal photos and notes, saved product snapshots, settings, any saved coordinates, wishlist, observations and experiments. Import validates the file, shows counts and requires confirmation before replacing data. Back up first. Data stays in the browser and can be evicted or erased by browser or OS storage management. There is no cross-device sync or password recovery.
 - Updating the files at the same URL preserves IndexedDB. Finish editing before using Settings → Check for updates → Apply update. Closing all old tabs also lets a waiting worker activate. Export before changing origin, path or device.
 
 ## Project guide

@@ -8,7 +8,7 @@ The published JSON Lines export has 1,479 records. The importer omits two likely
 
 The export has no gender column. A small editorial mapping in src/library.ts and starter metadata cover 31 men's, 24 unisex and 9 women's listings. The remaining 1,416 stay Unknown. These groupings reflect common marketing categories, can be edited for personal profiles, and are not supplied or certified by Scento. Do not infer gender from notes. Global results include every group. Personalized lists omit Unknown. Only 80 imported entries specify release year. Many entries lack concentration, perfumer or a full pyramid. Partial notes remain unplaced. Family and character labels, timing, local occasion matching and similarity are descriptive guides. Notes do not establish literal contents or allergy safety.
 
-Other candidates considered included FragDB's limited sample and third-party perfume archives with unclear upstream image or data rights. No web scraping or redistribution of third-party bottle photos was used. The four Parfumo links supplied with the brief are edition references only. Their page contents were not imported or independently verified.
+Other candidates considered included FragDB's limited sample and third-party perfume archives with unclear upstream image or data rights. The four Parfumo links supplied with the brief are edition references only. Their page contents were not imported or independently verified.
 
 ## Starter editions
 
@@ -19,7 +19,17 @@ Other candidates considered included FragDB's limited sample and third-party per
 | [Dolce & Gabbana The One for Men Gold](https://www.parfumo.com/Perfumes/Dolce_Gabbana/the-one-for-men-gold) | [Dolce & Gabbana](https://www.dolcegabbana.com/en-us/beauty/perfumes-for-him/the-one-for-men/the-one-for-men-gold-eau-de-parfum-intense---VT00LRVT0009V000.html) specifies Eau de Parfum Intense, clary sage, bergamot and patchouli. Conflicting retailer pyramids were excluded. |
 | [Escada Pour Homme Après Rasage](https://www.parfumo.com/Perfumes/Escada/Escada_pour_Homme_Apres_Rasage) | The supplied edition and [FragranceX format listing](https://www.fragrancex.com/products/escada/escada-cologne) support an aftershave. A mixed listing also covers other formats. Its cologne notes, performance and year have not been assigned to this product. |
 
-The brief establishes ownership and the Dior favourite. No user ratings, wear counts, prices, volume or measured performance were sourced. Generated photo-style art in public/hero.webp and public/bottle0–3.webp is illustrative and can differ from real packaging. The original cabinet-bottle S mark is in public/icon.svg. The other products use deterministic monogram illustrations. Brand names identify products. No brand affiliation is claimed.
+The brief establishes ownership and the Dior favourite. No user ratings, wear counts, prices, volume or measured performance were sourced. The original cabinet-bottle S mark is in public/icon.svg. Brand names identify products. No brand affiliation is claimed.
+
+## Bottle photographs · 1.1.0
+
+The 26 photo matches cover Fahrenheit and 25 additional catalog listings. See [the asset register](src/photos.json) and [distribution notices](public/NOTICE.txt) for every title, author, product or file permalink, licence and adaptation credit. Keep the notices and the profile credit links with the application. A pictured volume, vintage, market or cap style does not describe the owner's bottle.
+
+- 20 files come from Wikimedia Commons. Each file has its own CC BY, CC BY-SA or public domain terms. The [Fahrenheit source](https://commons.wikimedia.org/wiki/File:DIor_Fahreneit.png) by Bruce The Deus shows the bottle alongside its Eau de Toilette carton. The bottle crop remains under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The decorative woodland background was generated separately and depicts no product.
+- Six product pictures come from [Open Beauty Facts](https://world.openbeautyfacts.org/data) contributors under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Each links to its barcode record. See [usage terms](https://world.openbeautyfacts.org/terms-of-use) and [ODbL](https://opendatacommons.org/licenses/odbl/1-0/) for database attribution. Image licences do not confer rights in trademarks or guarantee upstream provenance.
+- No reusable photo could be verified for the precise Rococo for Men EDT, The One for Men Gold EDP Intense or Escada Pour Homme Après Rasage. The gold leaf is a neutral fallback. Do not substitute a different flanker or concentration, an EDT for aftershave, a retailer image with unspecified rights or an invented rendering. Personal photos stay in local storage and private backups.
+
+To extend coverage, inspect the source at full resolution, verify the edition and reuse terms, and record the match by stable ID, brand, name and type. Keep each adaptation under the source terms. Create a metadata-stripped WebP in public/photos named after the ID, plus an -sm variant for lists. Fit the full frame within 600 px and thumbnails within 160 px without upscaling. The Fahrenheit hero uses the original crop resolution and a 256 px thumbnail. Document any crops, as for Fahrenheit, Light Blue and Nina. Update the register and notices, review the rendered sizes, run the tests and rebuild the worker. All photographs ship locally. No third-party photo lookup occurs at runtime.
 
 ## Rebuild or expand
 

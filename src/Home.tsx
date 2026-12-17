@@ -1,3 +1,4 @@
+import { matchPhoto } from "./photos";
 import { useState } from "react";
 import {
   CloudSun,
@@ -13,7 +14,7 @@ import {
 } from "lucide-react";
 import { daily, suggest, tempOut } from "./engine";
 import { after } from "./library";
-import { occasions, levels, settings, fahren } from "./model";
+import { occasions, levels, settings } from "./model";
 import {
   useApp,
   Empty,
@@ -135,15 +136,16 @@ export function Home() {
       </div>
       {p ? (
         <section
-          className={"hero " + (p.id === fahren ? "fire" : "")}
+          className={
+            "hero " +
+            (matchPhoto(p)?.style === "ember" && !d.items[p.id].photo
+              ? "fire"
+              : "")
+          }
           key={p.id}
         >
           <div className="scene">
-            {p.id === fahren ? (
-              <img src="./hero.webp" alt="Fahrenheit · illustrative artwork" />
-            ) : (
-              <Art p={p} />
-            )}
+            <Art p={p} hero />
           </div>
           <div className="heroCopy">
             <small className="pick">

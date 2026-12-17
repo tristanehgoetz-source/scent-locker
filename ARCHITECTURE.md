@@ -2,7 +2,7 @@
 
 ## Runtime
 
-The source is a React and TypeScript SPA bundled by Vite for static HTTPS hosting. No server process or authentication is required by the deployed app. All assets are local. Only optional weather, city requests and explicitly opened links need external services. The release uses a single application bundle with a compiled, read-only catalog. Its raw size triggers a Vite warning. The compressed script is about 323 KB with all profiles and material data. At substantially larger scale, split or index catalogs by version, retain offline access and benchmark on the target device.
+The source is a React and TypeScript SPA bundled by Vite for static HTTPS hosting. No server process or authentication is required by the deployed app. All assets are local. Only optional weather, city requests and explicitly opened links need external services. The release uses a single application bundle with a compiled, read-only catalog. Its raw size triggers a Vite warning. The compressed script is about 326 KB with all profiles and material data. At substantially larger scale, split or index catalogs by version, retain offline access and benchmark on the target device.
 
 ### Modules
 
@@ -14,6 +14,7 @@ The source is a React and TypeScript SPA bundled by Vite for static HTTPS hostin
 | Home.tsx, Locker.tsx and weather.tsx | Picks, profiles, bottle forms, location and manual fallback |
 | Discover.tsx and search.ts | Deferred local query, cached normalized search, description keywords, facets, compare and wishlist |
 | Journal.tsx and Lab.tsx | Wear CRUD, calendar, grouped summaries, trials and note preferences |
+| photos.tsx and photos.json | Strict edition matching, accessible neutral fallback, photo rendering and local JPEG conversion |
 | engine.ts | Daily and discovery scoring, normalized features, cost and depletion estimates |
 | Settings.tsx, scripts/cache.mjs and scripts/worker.js | Backup and restore, preferences, service worker registration, release fingerprint and cache lifecycle |
 
@@ -25,7 +26,13 @@ Every save validates the next document and checks the stored revision before wri
 
 For a future schema change, increase the database version only when needed. Chain oldVersion steps inside onupgradeneeded. Add pure personal-document migrations for supported older versions at the validate boundary before changing the current schema. Validate the complete result and abort failed upgrades. Test upgrade fixtures as well as restore from old JSON. Never recover by deleting the store or reseeding an invalid document. Version 1 is the first format, with no historical production versions to migrate.
 
-Cache names include registration scope and a hash of release file paths, contents and worker logic. Installation precaches the entire static release. Failure prevents activation. The previous worker stays available until clients close or Settings requests activation. Activation removes only older matching caches. It never edits IndexedDB. The scope root uses cached index.html. Static resources use cache-first lookup and a network fallback. Cross-origin weather is outside this cache. Do not change deployment path for a routine release.
+Cache names include registration scope and a hash of release file paths, contents and worker logic. Installation atomically caches the core release first. A separate optional pass fetches at most five local image files concurrently with a ten-second overall deadline. On-demand reads retry missing photo files and cache successful image responses. Ready offline means that the core is installed. Some photos may still be unavailable after a poor connection. The previous worker stays available until clients close or Settings requests activation. Activation removes only older matching caches. It never edits IndexedDB. The scope root uses cached index.html. Static resources use cache-first lookup and a network fallback. Cross-origin weather is outside this cache. Do not change deployment path for a routine release.
+
+## Image selection and persistence
+
+Art uses the same Photo component in all views. The local user image takes precedence. Otherwise ID, brand, name and concentration must match the reviewed photo register. The Home hero requests its full image at high priority. Lists load thumbnails lazily. Failed full images can fall back to thumbnails, then to the inline leaf emblem. No packaging is inferred. Shipped photographs and attribution metadata belong to the release.
+
+An optional JPEG data URL on a personal item is backward-compatible with existing version 1 records. The editor decodes files up to 24 MiB, rasterizes at up to 800 px, strips camera metadata and bounds each stored URL to 600,000 characters. Backups include these images. Many personal photos increase storage and validation costs. Older clients do not know this field, so finish the update in all tabs before editing photos.
 
 ## Decisions and estimates
 

@@ -51,6 +51,11 @@ const product = z.object({
 const item = z.object({
   p: product,
   owned: z.boolean(),
+  photo: z
+    .string()
+    .max(600000)
+    .regex(/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+\/]+=*$/)
+    .optional(),
   added: time.optional(),
   fav: z.boolean().default(false),
   wish: z.boolean().default(false),

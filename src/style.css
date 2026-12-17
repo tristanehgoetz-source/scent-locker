@@ -282,15 +282,6 @@ p {
     #151b1499
   );
 }
-.fire .scene img {
-  position: absolute;
-  height: 119%;
-  top: -2%;
-  right: 3.8%;
-  width: 68%;
-  object-fit: cover;
-  object-position: 50% 51%;
-}
 .fire .scene:after {
   background:
     linear-gradient(
@@ -461,23 +452,6 @@ p {
 }
 .card:hover .art {
   filter: brightness(1.12);
-}
-.fallback {
-  display: grid;
-  place-items: center;
-}
-.fallback svg {
-  height: 85%;
-  width: 85%;
-  stroke: #e2cfa2;
-  fill: #15161033;
-  stroke-width: 2;
-}
-.fallback text {
-  font: 52px Georgia;
-  stroke: none;
-  fill: #e2cfa2;
-  text-anchor: middle;
 }
 .caption {
   padding: 18px;
@@ -895,11 +869,6 @@ progress {
   .heroCopy {
     width: 58%;
   }
-  .hero .scene img {
-    object-fit: cover;
-    width: 72%;
-    right: 0;
-  }
   .fire .scene:after {
     background: linear-gradient(
       90deg,
@@ -1027,7 +996,6 @@ progress {
   .pick svg {
     width: 16px;
   }
-  .hero .scene img,
   .hero .scene .art {
     height: 86%;
     top: 0;
@@ -1140,16 +1108,11 @@ progress {
     width: 100%;
     padding: 23px 18px 19px;
   }
-  .hero .scene img,
   .hero .scene .art {
     width: 76%;
     right: -12%;
     height: 75%;
     object-position: 59% center;
-  }
-  .hero.fire .scene img {
-    right: -6%;
-    object-position: 65% center;
   }
   .hero .scene:after {
     background:
@@ -1353,20 +1316,6 @@ progress {
   flex: none;
 }
 @media (min-width: 981px) {
-  .fire .scene img {
-    height: 108%;
-    width: auto;
-    right: 4%;
-    top: -1%;
-    object-fit: contain;
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 18%,
-      #000 94%,
-      transparent
-    );
-  }
   .fire .scene:after {
     background:
       linear-gradient(
@@ -1380,11 +1329,6 @@ progress {
   }
 }
 @media (min-width: 761px) and (max-width: 980px) {
-  .fire .scene img {
-    height: 104%;
-    top: 0;
-    width: 76%;
-  }
   .arrows {
     bottom: 12px;
     right: 12px;
@@ -1445,5 +1389,164 @@ a svg {
   }
   .weather {
     font-size: 12px;
+  }
+}
+/* Shared image slots preserve their aspect ratio before a photo decodes. */
+.art.neutral,
+.art.photograph {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #12261e;
+}
+.art.neutral {
+  --accent: #3c5745;
+  background: radial-gradient(ellipse at 54% 35%, var(--accent), #152920 86%);
+}
+.neutral[data-edition="rococo"] {
+  --accent: #604532;
+}
+.neutral[data-edition="gold"] {
+  --accent: #6a5b37;
+}
+.neutral[data-edition="escada"] {
+  --accent: #503728;
+}
+.art.neutral svg {
+  width: 49%;
+  height: auto;
+  color: #e1c69a;
+  opacity: 0.84;
+  stroke-width: 1.45;
+}
+.product .neutral svg {
+  width: 67%;
+  stroke-width: 2.4;
+}
+.art.photograph img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.18s ease-in;
+}
+.art.photograph img.loaded {
+  opacity: 1;
+}
+.art.photograph.paper {
+  background: #ece7dc;
+}
+.art.photograph.paper img {
+  padding: 5%;
+  mix-blend-mode: multiply;
+}
+.art.photograph.full img {
+  object-fit: cover;
+}
+.art.photograph.contain {
+  background: radial-gradient(ellipse, #4d4a3d, #182720);
+}
+.art.photograph.ember {
+  background: radial-gradient(
+    ellipse at 53% 78%,
+    #bc5c1d 0,
+    #77320f 21%,
+    #311d11 53%,
+    #151811 90%
+  );
+}
+.art.photograph.ember img {
+  padding: 6% 0;
+}
+.scene > .art {
+  position: absolute;
+  right: 1%;
+  margin: 0;
+  height: 92%;
+  top: 4%;
+  max-width: 49%;
+}
+.scene .neutral {
+  background: radial-gradient(ellipse, var(--accent), transparent 68%);
+}
+.hero.fire .scene:has(.ember)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 30%;
+  background: url("/photos/walnut.webp") center / 100% 100% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 28%);
+}
+.hero.fire .scene .art.ember {
+  position: absolute;
+  top: 0;
+  left: 73%;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: 1.5;
+  transform: translateX(-50%);
+  background: transparent;
+  overflow: visible;
+  filter: drop-shadow(3px 4px 3px #100b08bd);
+}
+.hero.fire .scene .ember img {
+  padding: 0;
+  top: 7%;
+  height: 82%;
+}
+.hero:not(.fire) .scene .photograph {
+  mask-image: none;
+  border-radius: 12px;
+  height: 78%;
+  top: 8%;
+  right: 9%;
+}
+.hero:not(.fire) .scene:has(.photograph):after {
+  background: linear-gradient(90deg, #101f18 25%, transparent 63%);
+}
+@media (max-width: 760px) {
+  .hero.fire .scene:has(.ember)::before {
+    background-image: url("/photos/walnut-sm.webp");
+    inset: 0 -10% 20% 22%;
+  }
+  .hero.fire .scene .art.ember {
+    height: 80%;
+    left: 76%;
+  }
+  .hero:not(.fire) .scene .photograph {
+    right: 2%;
+    height: auto;
+    top: 10%;
+    width: 40%;
+  }
+  .hero .scene .art.neutral {
+    height: 69%;
+    width: 43%;
+    right: 0;
+    top: 4%;
+  }
+  .hero .scene .neutral svg {
+    width: 64%;
+  }
+}
+@media (max-width: 600px) {
+  .hero.fire .scene:has(.ember)::before {
+    inset: 0 -30% 30% 14%;
+  }
+  .hero.fire .scene .art.ember {
+    height: 70%;
+    left: 79%;
+  }
+  .hero.fire .scene:after {
+    background:
+      linear-gradient(90deg, #101f18 20%, #101d16c9 45%, transparent 69%),
+      linear-gradient(0deg, #101d16 30%, transparent 42%);
+  }
+  .hero .scene .art.neutral {
+    mask-image: none;
   }
 }

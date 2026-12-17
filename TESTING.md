@@ -13,6 +13,14 @@ npm test
 
 A compatible existing browser can be selected with `CHROME_PATH=/usr/bin/chromium npm test`. Tests start a localhost server on 4174 and exercise dist under /cabinet/ to simulate a project subdirectory. The test server changes a worker revision in memory for update tests. It never edits the deployment files. Use a fresh production build before rerunning.
 
+## 1.1.0 verification · 2026-12-17
+
+TypeScript, production build and service worker generation passed. **18 tests passed** in 49.5 seconds under Linux Chromium. The original 14 continued to cover navigation, accessibility, persistence, stale writes, discovery, weather, wear history, Lab, backups and worker updates. A stale-tab test now accepts the native alert while its triggering click is pending.
+
+- The 4 new tests decode both variants for all 26 editions, check metadata and strict product matching, reject unrelated editions, simulate failed photo responses, exercise bad input and photo add/remove/reload/backup/restore, and check offline Home, Journal, Discover, comparison and detail images.
+- An additional isolated 1.0.0 to 1.1.0 test installed the previous distribution, saved a wear and a preference, replaced the files at the same origin and applied the update through Settings. The entire IndexedDB locker record and revision were identical before and after, including after offline reload. The new cache contained all 54 image files, including the two background sizes. Home and Journal photos rendered offline.
+- Reviewed the photo contact sheet and rendered Home screenshots at widths 320, 390, 768 and 1440 px, plus mobile Discover, an alternative pick and its profile. Checked the bottle framing, label readability in the hero, botanical fallback, navigation, text and controls. No physical iPhone or Safari test was performed. HEIC/HEIF import depends on browser decoding support.
+
 ## 1.0.0 verification · 2026-12-17
 
 Clean npm installation, TypeScript strict check, Vite production build and cache creation passed. Playwright ran against Linux Chromium 156.0.8078.79 with Node 24.22.3. **14 tests passed** in 36 seconds on the final run.

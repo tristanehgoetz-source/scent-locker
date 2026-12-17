@@ -276,11 +276,16 @@ test("stale tabs cannot overwrite more recent changes", async ({
   await tools(page).click("Log wear · Fahrenheit");
   await tools(page).click("Save wear");
   await expect(page.locator("dialog")).toHaveCount(0);
-  const response = other.waitForEvent("dialog");
-  await tools(other).click("Favourite Fahrenheit");
-  const dialog = await response;
-  expect(dialog.message()).toContain("Another tab");
-  await dialog.accept();
+  // The native alert can block completion of the click itself.
+  const [message] = await Promise.all([
+    other.waitForEvent("dialog").then(async (dialog) => {
+      const text = dialog.message();
+      await dialog.accept();
+      return text;
+    }),
+    tools(other).click("Favourite Fahrenheit"),
+  ]);
+  expect(message).toContain("Another tab");
   await other.reload();
   await tools(other).tab("Journal");
   await expect(other.locator(".product")).toContainText("Fahrenheit");

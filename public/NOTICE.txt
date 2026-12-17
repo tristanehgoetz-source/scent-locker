@@ -1,4 +1,4 @@
-Scent Locker 1.0.0
+Scent Locker 1.1.0
 
 Scento — https://www.scento.com/perfume-database
 Scento Perfume Database, 2026-10-29. Perfume profiles, note data and descriptions.
@@ -12,8 +12,151 @@ Weather data by Open-Meteo, https://open-meteo.com/ (CC BY 4.0)
 City search uses GeoNames via Open-Meteo. Rounded values and condition labels.
 Personal, non-commercial use of the free API.
 
-The bottle illustrations are generated artwork. Brand and product names belong
-to their respective owners and are used to identify the fragrances.
+Bottle photographs
+
+Brand and product names identify products. No endorsement is implied.
+Individual photographs and adaptations retain the licences listed below.
+Images were sized for the web, stripped of embedded metadata and encoded
+as WebP. Crops isolate Dior Fahrenheit from its carton, Nina from a gift set
+and Light Blue from another bottle. The separately generated decorative
+woodland setting contains no packaging. The botanical emblem is original.
+
+Contains information from Open Beauty Facts, available under the Open
+Database License https://opendatacommons.org/licenses/odbl/1-0/
+https://world.openbeautyfacts.org/data
+https://world.openbeautyfacts.org/terms-of-use
+Open Beauty Facts product photos are shared under CC BY-SA 3.0.
+Other photographs are from Wikimedia Commons under individual terms.
+
+Dior Fahrenheit · Eau de Toilette [dior-fahrenheit-toilette]
+DIor Fahreneit.png — Bruce The Deus
+https://commons.wikimedia.org/wiki/File:DIor_Fahreneit.png
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0
+
+Yves Saint Laurent Black Opium · Eau de Parfum [ysl-black-opium]
+Black opium.jpg — Dsuarez04
+https://commons.wikimedia.org/wiki/File:Black_opium.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0
+
+Bvlgari Aqva Pour Homme · Eau de Toilette [bvlgari-aqva-pour-homme]
+Bvlgari AQVA.jpg — Shack
+https://commons.wikimedia.org/wiki/File:Bvlgari_AQVA.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0
+
+Lancôme Trésor · Eau de Parfum [lancome-tresor-parfum]
+Lancome Tresor.jpg — Gonna Fly Now
+https://commons.wikimedia.org/wiki/File:Lancome_Tresor.jpg
+CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0
+
+Nina Ricci Nina · Eau de Toilette [nina-ricci-nina-toilette]
+Nina Ricci.jpg — royandsusan on Flickr
+https://commons.wikimedia.org/wiki/File:Nina_Ricci.jpg
+CC BY 2.0 · https://creativecommons.org/licenses/by/2.0
+
+Hugo Boss Boss Alive · Eau de Parfum [hugo-boss-boss-alive]
+A bottle of BOSS ALIVE Perfume that smells sweet and of jasmine sambac.jpg — Sleepytimecat
+https://commons.wikimedia.org/wiki/File:A_bottle_of_BOSS_ALIVE_Perfume_that_smells_sweet_and_of_jasmine_sambac.jpg
+CC BY 4.0 · https://creativecommons.org/licenses/by/4.0
+
+Giorgio Armani Acqua di Giò Eau de Toilette · Eau de Toilette [armani-acqua-di-gio-eau-de-toilette]
+Armani acqua di Gio M.jpg — Zuska
+https://commons.wikimedia.org/wiki/File:Armani_acqua_di_Gio_M.jpg
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0
+
+Calvin Klein Euphoria · Eau de Parfum [calvin-klein-euphoria]
+CK Euphoria Bottle.jpg — ggjsmith, edited by Bruce The Deus
+https://commons.wikimedia.org/wiki/File:CK_Euphoria_Bottle.jpg
+CC BY 2.0 · https://creativecommons.org/licenses/by/2.0
+
+Calvin Klein CK One · Eau de Toilette [calvin-klein-ck-one-toilette]
+CK One.jpg — Gonna Fly Now
+https://commons.wikimedia.org/wiki/File:CK_One.jpg
+CC BY-SA 2.0 · https://creativecommons.org/licenses/by-sa/2.0
+
+Calvin Klein Eternity for Men · Eau de Toilette [calvin-klein-eternity-for-men-toilette]
+Ck-Eternity Men.jpg — Arad
+https://commons.wikimedia.org/wiki/File:Ck-Eternity_Men.jpg
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+
+Calvin Klein Euphoria Men · Eau de Toilette [calvin-klein-euphoria-men]
+Ck-Euphoria Men.jpg — Arad
+https://commons.wikimedia.org/wiki/File:Ck-Euphoria_Men.jpg
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+
+Dolce & Gabbana Intenso · Eau de Parfum [dolce-gabbana-intenso]
+Dolce-Intenso.png — Sven Volkens
+https://commons.wikimedia.org/wiki/File:Dolce-Intenso.png
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0
+
+Dior Eau Sauvage · Eau de Toilette [dior-eau-sauvage]
+Eau Sauvage Christian Dior.jpg — Olinone
+https://commons.wikimedia.org/wiki/File:Eau_Sauvage_Christian_Dior.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0
+
+Hugo Boss HUGO Man · Eau de Toilette [hugo-boss-hugo-man]
+HUGO BOSS Eau De Toilette Spray.jpg — Editor182
+https://commons.wikimedia.org/wiki/File:HUGO_BOSS_Eau_De_Toilette_Spray.jpg
+Public domain · https://commons.wikimedia.org/wiki/File:HUGO_BOSS_Eau_De_Toilette_Spray.jpg#Licensing
+
+Le Labo Santal 33 · Eau de Parfum [le-labo-santal-33]
+Le Labo Santal 33 in a 50 milliliter bottle (cropped).jpg — The Honest Channel
+https://commons.wikimedia.org/wiki/File:Le_Labo_Santal_33_in_a_50_milliliter_bottle_(cropped).jpg
+CC BY 3.0 · https://creativecommons.org/licenses/by/3.0
+
+Dolce & Gabbana Light Blue · Eau de Toilette [dolce-gabbana-light-blue-toilette]
+Light blue.jpg — Bruce The Deus
+https://commons.wikimedia.org/wiki/File:Light_blue.jpg
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0
+
+Prada Paradoxe · Eau de Parfum [prada-paradoxe]
+2023 Woda perfumowana Prada Paradoxe (2).jpg — Jacek Halicki
+https://commons.wikimedia.org/wiki/File:2023_Woda_perfumowana_Prada_Paradoxe_(2).jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0
+
+Rabanne 1 Million · Eau de Toilette [rabanne-1-million-toilette]
+2023 Woda toaletowa Paco Rabanne 1 Million.jpg — Jacek Halicki
+https://commons.wikimedia.org/wiki/File:2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0
+
+Jean Paul Gaultier Le Male · Eau de Toilette [jean-paul-gaultier-le-male-toilette]
+Gaultier Le Mâle.jpg — Bruce The Deus
+https://commons.wikimedia.org/wiki/File:Gaultier_Le_M%C3%A2le.jpg
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0
+
+Rabanne 1 Million Lucky · Eau de Toilette [rabanne-1-million-lucky]
+Paco Rabanne 1 Million Lucky, Eau de Toilette.jpg — DYVER
+https://commons.wikimedia.org/wiki/File:Paco_Rabanne_1_Million_Lucky,_Eau_de_Toilette.jpg
+CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0
+
+Dior Sauvage · Eau de Toilette [dior-sauvage-eau-de-toilette]
+Dior Sauvage EDT Erkek Parfüm 200 ml · front_en.6.400.jpg — Open Beauty Facts contributors
+https://world.openbeautyfacts.org/product/3348901321129
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+
+Rabanne Invictus · Eau de Toilette [rabanne-invictus-toilette]
+Paco Rabanne Invictus Eau de Toilette · front_nl.13.400.jpg — Open Beauty Facts contributors
+https://world.openbeautyfacts.org/product/3349668515653
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+
+Lancôme La Vie Est Belle · Eau de Parfum [lancome-la-vie-est-belle-parfum]
+Lancome La Vie Est Belle EDP Kadın Parfüm 100 ml · front_en.4.400.jpg — Open Beauty Facts contributors
+https://world.openbeautyfacts.org/product/3605533286555
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+
+Yves Saint Laurent Mon Paris · Eau de Parfum [ysl-mon-paris]
+YSL Mon Paris - Eau de Parfum    90ml · front_nl.12.400.jpg — Open Beauty Facts contributors
+https://world.openbeautyfacts.org/product/3614270561634
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+
+Yves Saint Laurent Libre · Eau de Parfum [ysl-libre]
+YSL Libre - Eau de Parfum    Rechargeable 50ml · front_nl.12.400.jpg — Open Beauty Facts contributors
+https://world.openbeautyfacts.org/product/3614272648418
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
+
+Giorgio Armani Armani Code Eau de Toilette · Eau de Toilette [armani-armani-code-eau-de-toilette]
+Armani Code Eau de Toilette · front_en.4.400.jpg — Open Beauty Facts contributors
+https://world.openbeautyfacts.org/product/3614273636513
+CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/
 
 react
 MIT License
