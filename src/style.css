@@ -197,3 +197,4 @@ dialog{width:100vw;border-radius:18px 18px 0 0;max-height:92dvh;margin:auto 0 0}
 .more{display:flex;margin:25px auto}
 @media(max-width:925px){.results{display:block}}
 @media(max-width:600px){.actions button{width:29px}.actions svg{width:17px}.results .product h3{font-size:1.27rem}.results .art{width:48px}.results .product span{font-size:12px}.find{min-width:0}.find input{padding-inline:5px}.find svg{width:17px}.find{padding:0 9px}.comparison>div{min-width:124px}}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:0 20px}.notes button,.idea{justify-content:space-between;width:100%;padding:16px 0;border-bottom:1px solid var(--line)}.notes span,.idea p{font-size:14px;color:var(--muted);margin:4px 0}.idea div{flex:1;overflow-wrap:anywhere}.panel h3{margin-bottom:12px}
