@@ -464,6 +464,11 @@ export function Profile({ id }: { id: string }) {
       )}
       <div className="row wrap">
         {p.official && <Link url={p.official}>Brand</Link>}
+        {p.id === "dior-fahrenheit-toilette" && (
+          <Link url="https://www.fragrancex.com/products/christian-dior/fahrenheit-cologne">
+            Launch year
+          </Link>
+        )}
         {p.source && (
           <Link url={p.source}>
             {p.source.includes("scento.com") ? "Scento" : "FragranceX"}

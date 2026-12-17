@@ -1,0 +1,39 @@
+# Release verification
+
+## Reproduce
+
+Use Node 24 and the lockfile. Install the Playwright Chromium browser and its platform dependencies if needed.
+
+```sh
+npm ci
+npm run build
+npx playwright install --with-deps chromium
+npm test
+```
+
+A compatible existing browser can be selected with `CHROME_PATH=/usr/bin/chromium npm test`. Tests start a localhost server on 4174 and exercise dist under /cabinet/ to simulate a project subdirectory. The test server changes a worker revision in memory for update tests. It never edits the deployment files. Use a fresh production build before rerunning.
+
+## 1.0.0 verification · 2026-12-17
+
+Clean npm installation, TypeScript strict check, Vite production build and cache creation passed. Playwright ran against Linux Chromium 156.0.8078.79 with Node 24.22.3. **14 tests passed** in 36 seconds on the final run.
+
+| Scope | Observed result |
+| --- | --- |
+| Schema and import | 1,480 profiles round-tripped through the validator. Unset initial personal values, missing references and unsupported versions were checked. |
+| Daily picks | Correct four editions, Fahrenheit favourite, eligibility across January, April, July and October at −20, 15 and 35 °C. No aftershave in the conventional ranking. Repeats and compliments left the default score unchanged. Opt-in rotation lowered it. |
+| Discovery | Category defaults and opt-in, global women's search, name typo, exclusions, all five sample descriptions, comparison, wishlist, adding to Locker and similarity checked. One measured typo search interaction took 76 ms on this runner. This is a single observation, not a phone performance guarantee. |
+| Locker | Created and edited a custom fragrance, estimated remaining volume, checked CAD cost per wear, removed with confirmation and added a catalog product. |
+| Journal and backups | Logged, closed the page, reopened in the same browser context, edited, checked calendar and longevity, exported JSON, deleted and restored. Rejected invalid backup without removing the restored wear. A second tab could not overwrite newer data. |
+| Lab | Saved a layering observation, compared skin and clothing measurements, saved a note preference. |
+| Weather | Manual warm conditions and failed search were exercised. Simulated geocoding and forecast responses checked °F conversion, network failure, fallback and location removal. Independent HTTP checks returned live Open-Meteo geocoding and forecast JSON for a Toronto example. |
+| Offline and updates | Loaded the production worker, saved a wear, took the browser context offline and reloaded. Journal, catalog and Home remained accessible. Activated a different worker revision, checked the new cache and confirmed the wear remained. Direct navigation to NOTICE.txt returns the resource. |
+| Layout | Checked all five tabs at widths 320, 390, 768, 1024 and 1440 CSS pixels for horizontal overflow. Inspected screenshots of Home on compact phone, phone, tablet and desktop, all mobile tabs, alternate picks, profile and editing. Corrected desktop cropping, variable card alignment and modal return behaviour. Verified safe-area CSS in source. |
+| Accessibility | Automated axe rules tagged WCAG 2.0/2.1 A and AA on Home, Locker, Discover, Journal, Lab and Settings found no violations in the tested initial states. This is not a full conformance assessment. |
+
+Vite reports a large script because it includes the catalog. The built JS was approximately 1.53 MB raw and 323 KB gzip. Lucide client directives generate nonfatal build warnings in this client-only app.
+
+## Outstanding checks
+
+No physical iPhone, Safari, actual iOS installation, hardware location permission, VoiceOver session, browser storage eviction, real notch or GitHub-hosted deployment was tested. The downloaded Linux WebKit runner lacked GTK 4, Graphene, HarfBuzz ICU, Manette, Hyphen and GLES runtime libraries. No WebKit result is claimed. Browser persistence was tested through a page close and reopen, not an OS restart.
+
+Before wider use, install on a real iPhone, check portrait and landscape safe areas, test the keyboard with dynamic text, allow and deny location, verify a real forecast and airplane-mode startup, then test export to Files and import in a separate installation. Confirm updates at the exact published URL. Keep backups outside the browser. Recheck third-party terms and product links before each data refresh.

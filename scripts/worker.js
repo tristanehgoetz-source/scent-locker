@@ -29,7 +29,10 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     (async () => {
       const cache = await caches.open(name);
-      const file = req.mode === "navigate" ? "./index.html" : req;
+      const file =
+        new URL(req.url).pathname === new URL(self.registration.scope).pathname
+          ? "./index.html"
+          : req;
       return (await cache.match(file, { ignoreSearch: true })) || fetch(req);
     })(),
   );

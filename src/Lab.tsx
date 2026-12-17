@@ -167,7 +167,9 @@ function Experiment({
   const { save, d, items, temp } = useApp(),
     u = d.prefs.unit,
     [a, setFirst] = useState(t.f || items[0]?.p.id),
-    [b, setSecond] = useState(t.second || items.find((i) => i.p.id !== a)?.p.id);
+    [b, setSecond] = useState(
+      t.second || items.find((i) => i.p.id !== a)?.p.id,
+    );
   return (
     <form
       className="panel"

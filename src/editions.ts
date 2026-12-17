@@ -2,6 +2,7 @@ import { type P, fahren } from "./model";
 const ref = "https://www.parfumo.com/Perfumes/";
 export const dior = {
   id: fahren,
+  year: 1988,
   gender: "Men",
   reference: ref + "Dior/Fahrenheit_Eau_de_Toilette",
   official:

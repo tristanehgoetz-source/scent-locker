@@ -87,23 +87,19 @@ test("wear creation persists across closing, editing, insights, deleting and ful
   await expect(page.locator("main")).toContainText("No wears");
   await click("Settings");
   page.once("dialog", (d) => d.accept());
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "backup.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(data)),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(data)),
+  });
   await expect(page.locator("main")).toContainText("Test record");
   await click("Settings");
   page.once("dialog", (d) => d.accept());
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "bad.json",
-      mimeType: "application/json",
-      buffer: Buffer.from('{"version":300}'),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"version":300}'),
+  });
   await click("Close");
   await page.reload();
   await expect(page.locator("main")).toContainText("Test record");
@@ -269,4 +265,33 @@ test("offline and production worker upgrade retain data under a subdirectory", a
   await expect(p.locator("dialog")).toHaveCount(0);
   await tab("Journal");
   await expect(p.locator(".product")).toContainText("Fahrenheit");
+});
+test("stale tabs cannot overwrite more recent changes", async ({
+  page,
+  context,
+}) => {
+  const other = await context.newPage();
+  await other.goto(page.url());
+  await expect(other.locator(".card")).toHaveCount(4);
+  await tools(page).click("Log wear · Fahrenheit");
+  await tools(page).click("Save wear");
+  await expect(page.locator("dialog")).toHaveCount(0);
+  const response = other.waitForEvent("dialog");
+  await tools(other).click("Favourite Fahrenheit");
+  const dialog = await response;
+  expect(dialog.message()).toContain("Another tab");
+  await dialog.accept();
+  await other.reload();
+  await tools(other).tab("Journal");
+  await expect(other.locator(".product")).toContainText("Fahrenheit");
+});
+test("non-app navigations return the requested resource", async ({ page }) => {
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.reload();
+  await page.goto("./NOTICE.txt");
+  await expect(page.locator("body")).toContainText(
+    "Creative Commons Attribution 4.0",
+  );
 });

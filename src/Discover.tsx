@@ -274,7 +274,10 @@ export function Discover() {
         </Empty>
       )}
       {limit < results.length && (
-        <button className="outline more" onClick={() => setLimit(limit + batch)}>
+        <button
+          className="outline more"
+          onClick={() => setLimit(limit + batch)}
+        >
           Show more
         </button>
       )}
@@ -327,7 +330,11 @@ export function Compare() {
       </div>
       {list.length < 3 && (
         <>
-          <Find value={q} on={setQuery} placeholder="Find fragrances to compare" />
+          <Find
+            value={q}
+            on={setQuery}
+            placeholder="Find fragrances to compare"
+          />
           {search(pool, q, pool)
             .filter((p) => !compare.includes(p.id))
             .slice(0, 8)

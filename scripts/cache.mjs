@@ -2,7 +2,10 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 const paths = readdirSync("dist", { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile() && e.name !== "sw.js")
-  .map((e) => e.parentPath.replace(/^dist/, ".").replaceAll("\\", "/") + "/" + e.name)
+  .map(
+    (e) =>
+      e.parentPath.replace(/^dist/, ".").replaceAll("\\", "/") + "/" + e.name,
+  )
   .sort();
 const hash = createHash("sha256");
 const worker = readFileSync("scripts/worker.js", "utf8");

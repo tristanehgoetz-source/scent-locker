@@ -15,6 +15,7 @@ http
       const file = url.pathname.slice(9) || "index.html";
       const types = {
         ".js": "text/javascript",
+        ".txt": "text/plain; charset=utf-8",
         ".css": "text/css",
         ".html": "text/html",
         ".svg": "image/svg+xml",
