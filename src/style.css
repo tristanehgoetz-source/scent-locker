@@ -189,3 +189,11 @@ dialog{width:100vw;border-radius:18px 18px 0 0;max-height:92dvh;margin:auto 0 0}
 }
 @media(max-width:380px){.controls .row>span,.weather>svg:first-child{display:none}.heroCopy p{font-size:13px}.arrows .dots{display:none}.primary,.outline{font-size:14px;padding:9px}.heroCopy .row>*{font-size:13px}.tools{gap:2px}.greeting small{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:35px}
+.actions{display:flex;align-items:center;gap:3px}.actions button{width:36px;color:var(--muted)}
+.actions button[aria-pressed=true],.gold{color:var(--gold)}
+.describe{margin:15px 0 4px;border-bottom:1px solid var(--line)}
+.comparison{display:flex;gap:16px;overflow:auto}.comparison>div{flex:1;min-width:134px;overflow-wrap:anywhere}.comparison .art{border-radius:10px;margin-bottom:12px;max-width:180px}
+.more{display:flex;margin:25px auto}
+@media(max-width:925px){.results{display:block}}
+@media(max-width:600px){.actions button{width:29px}.actions svg{width:17px}.results .product h3{font-size:1.27rem}.results .art{width:48px}.results .product span{font-size:12px}.find{min-width:0}.find input{padding-inline:5px}.find svg{width:17px}.find{padding:0 9px}.comparison>div{min-width:124px}}
