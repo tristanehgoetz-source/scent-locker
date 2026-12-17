@@ -1,3 +1,4 @@
+import { rankDaily } from "./daily";
 import { type Data, type Item, type P, type Wear, fahren } from "./model";
 import { after, key, catalog } from "./library";
 export const mean = (values: (number | undefined)[]) => {
@@ -66,115 +67,18 @@ export function daily(
   d: Data,
   temp?: number,
   weather = "",
-  month = new Date().getMonth(),
+  month?: number,
+  date = new Date(),
 ) {
-  const { occasion: o, intensity, place, rotate, coords } = d.prefs;
-  const hot =
-    temp != null ? temp >= 24 : /sunny|hot/.test(weather.toLowerCase());
-  const cool =
-    temp != null ? temp < 14 : /snow|cold|rain/.test(weather.toLowerCase());
-  const light =
-    intensity === "Subtle" ||
-    place === "Indoors" ||
-    ["Work", "Relaxing"].includes(o);
-  const deep =
-    intensity === "Bold" ||
-    place === "Outdoors" ||
-    ["Evening", "Date night", "Formal", "Outdoors"].includes(o);
-  return items
-    .filter((i) => !after(i.p))
-    .map((i) => {
-      const p = i.p,
-        { light: fresh, rich } = mood(p),
-        ws = d.wears.filter((w) => w.f === p.id);
-      const enjoyment = mean(ws.map((w) => w.enjoy)),
-        here = mean(ws.filter((w) => w.occasion === o).map((w) => w.enjoy));
-      let score =
-        (i.fav ? 5 : 0) +
-        (i.rating ?? 3) -
-        3 +
-        (enjoyment ?? 3) -
-        3 +
-        ((here ?? 3) - 3) * 0.5 +
-        taste(p, d) * 0.8;
-      if (rotate)
-        score -=
-          Math.min(
-            3,
-            ws.filter((w) => Date.now() - Date.parse(w.at) < 7 * 86400000)
-              .length,
-          ) * 2;
-      // Qualitative concentration cues are deliberately weaker than enjoyment.
-      const concentrated = /parfum|extrait|elixir/i.test(p.type);
-      if (fresh) score += Number(light) + Number(hot);
-      if (concentrated) score += deep ? 0.55 : 0;
-      else if (/toilette|cologne/i.test(p.type))
-        score += light || hot ? 0.45 : 0;
-      if (
-        p.times.includes("evening") &&
-        ["Evening", "Date night", "Formal"].includes(o)
-      )
-        score += 0.5;
-      if (p.times.includes("day") && ["Work", "Everyday"].includes(o))
-        score += 0.35;
-      if (rich) score += Number(deep) + Number(cool);
-      if (
-        p.seasons.includes(season(month, (coords?.[0] ?? 0) < 0).toLowerCase())
-      )
-        score += 0.4;
-      if (/rain|snow|fog/i.test(weather) && rich) score += 0.4;
-      if (/clear|sun/i.test(weather) && fresh) score += 0.4;
-      const lead = i.fav
-        ? "A personal favourite. "
-        : here != null
-          ? "You rated it " +
-            here.toFixed(1) +
-            "/5 for " +
-            o.toLowerCase() +
-            ". "
-          : taste(p, d) > 0
-            ? "Features notes you like. "
-            : "";
-      const body = i.edited
-        ? p.notes.length
-          ? "Try the " + p.notes[0] + " note"
-          : "Consider this scent"
-        : p.id === fahren
-          ? "Violet leaf and leather bring a distinctive edge"
-          : p.id === "rococo"
-            ? "Ginger and pepper bring a crisp, spicy lift"
-            : p.id === "gold"
-              ? "Sage and patchouli add a warm, woody accent"
-              : p.notes.length
-                ? p.notes.slice(0, 2).join(" and ") + " set the tone"
-                : "Consider this scent";
-      const why =
-        lead +
-        body +
-        (hot || light
-          ? ". Keep it light " + (hot ? "in the warmth." : "at close range.")
-          : cool && rich
-            ? ". Its warmth suits the cool air."
-            : deep && rich
-              ? ". Try it for a bolder impression."
-              : (i.edited || !p.notes.length ? " for " : " to ") +
-                (o === "Everyday"
-                  ? "your day"
-                  : o === "Work"
-                    ? "your workday"
-                    : o === "Outdoors"
-                      ? "an outing"
-                      : o === "Formal"
-                        ? "a formal occasion"
-                        : o === "Relaxing"
-                          ? "a quiet moment"
-                          : o === "Evening"
-                            ? "your evening"
-                            : "date night") +
-                ".");
-      return { i, p, score, why };
-    })
-    .sort((a, b) => b.score - a.score);
+  const degrees = tempOut(temp, d.prefs.unit);
+  return rankDaily(items, d, {
+    temp,
+    weather,
+    date,
+    degrees: degrees == null ? "" : degrees + "°" + d.prefs.unit,
+    season: season(month ?? date.getMonth(), (d.prefs.coords?.[0] ?? 0) < 0),
+    taste: (p) => taste(p, d),
+  });
 }
 const sets = new WeakMap<P, Set<string>[]>();
 function features(p: P) {

@@ -1,4 +1,4 @@
-Scent Locker 1.1.0
+Scent Locker 1.1.1
 
 Scento — https://www.scento.com/perfume-database
 Scento Perfume Database, 2026-10-29. Perfume profiles, note data and descriptions.

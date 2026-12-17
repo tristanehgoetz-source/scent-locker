@@ -44,7 +44,7 @@ test("all profiles can be saved and restored, categories, no false data", () => 
     d.items[p.id] = { p, owned: true, fav: false, wish: false };
   expect(Object.keys(validate(d).items)).toHaveLength(pool.length);
 });
-test("year-round eligibility, no implicit repeat or compliment weight, rotation optional", () => {
+test("year-round choice, modest favourite bonus and no compliment weight", () => {
   const d = initial(catalog),
     items = Object.values(d.items);
   for (const month of [0, 3, 6, 9]) {
@@ -55,14 +55,17 @@ test("year-round eligibility, no implicit repeat or compliment weight, rotation 
       expect(picks.some((x) => after(x.p))).toBeFalsy();
     }
   }
-  const before = daily(items, d)[0];
-  for (let i = 0; i < 5; i++)
-    d.wears.push({ id: "w" + i, f: fahren, at: now(), compliments: 10 });
-  expect(daily(items, d)[0].score).toEqual(before.score);
-  d.prefs.rotate = true;
-  expect(daily(items, d).find((r) => r.p.id === fahren)!.score).toBeLessThan(
-    before.score,
-  );
+  const score = () =>
+    daily(items, d, 16, "", 0).find((r) => r.p.id === fahren)!.score;
+  const before = score();
+  d.items[fahren].fav = false;
+  expect(before - score()).toBeCloseTo(0.28);
+  d.items[fahren].fav = true;
+  d.wears.push({ id: "w", f: fahren, at: now(), compliments: 10 });
+  expect(score()).toBe(before);
+  const rated = daily(items, d, 16, "", 0);
+  d.wears[0].compliments = 0;
+  expect(daily(items, d, 16, "", 0)).toEqual(rated);
 });
 test("keyword exclusions, weighted similarity and missing measurements", () => {
   const d = initial(catalog),

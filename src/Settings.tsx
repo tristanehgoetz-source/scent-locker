@@ -130,7 +130,7 @@ export function Settings() {
         </div>
         <label className="check">
           <input type="checkbox" name="rotate" defaultChecked={p.rotate} />
-          Encourage rotation over the last week
+          Give more weight to less-worn scents this week
         </label>
         <small>Personalized discovery</small>
         <p>
@@ -212,7 +212,7 @@ export function Settings() {
         </button>
       </details>
       <hr />
-      <h3>Scent Locker · 1.1.0</h3>
+      <h3>Scent Locker · 1.1.1</h3>
       <p role="status">
         {offline ? "Ready offline" : "Offline cache not ready"} ·{" "}
         {update ? "Update ready" : status || "No pending update"}

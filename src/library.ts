@@ -14,7 +14,7 @@ export const material = (n: string) =>
   Object.hasOwn(materials, key(n))
     ? (materials as Record<string, string[]>)[key(n)]
     : undefined;
-export const after = (p: P) => /rasage|after\s?shave/i.test(p.type);
+export const after = (p: P) => /rasage|after[\s-]*shave/i.test(p.type);
 const groups: Record<string, P["gender"]> = {};
 function classify(g: P["gender"], ids: string) {
   ids.split(" ").forEach((id) => (groups[id] = g));

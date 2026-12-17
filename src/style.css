@@ -1550,3 +1550,52 @@ a svg {
     mask-image: none;
   }
 }
+.alternatives {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+  column-gap: 34px;
+  border-bottom: 1px solid var(--line);
+}
+.alternatives button {
+  text-align: left;
+  justify-content: start;
+  padding-block: 19px;
+  gap: 16px;
+  line-height: 1.4;
+}
+.alternatives .art {
+  width: 76px;
+  flex: none;
+  border-radius: 10px;
+}
+.alternatives h3 {
+  margin: 3px 0;
+}
+.alternatives span {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.alternatives small {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+.alternatives button > svg {
+  margin-left: auto;
+  color: var(--soft);
+}
+@media (max-width: 870px) {
+  .alternatives {
+    grid-template-columns: 1fr;
+  }
+  .alternatives button {
+    gap: 12px;
+    padding-block: 14px;
+  }
+  .alternatives button + button {
+    border-top: 1px solid var(--line);
+  }
+  .alternatives .art {
+    width: 52px;
+  }
+}

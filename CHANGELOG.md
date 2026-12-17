@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 · 2026-12-17
+
+- Reduced the daily favourite bonus from 5 to 0.28. Rank primarily by conditions, fragrance characteristics and occasion. Use recent wear to rotate among close matches.
+- Added up to two explained alternatives alongside the main choice. Kept manual wear logging for the full locker and separated aftershaves in Adjust picks.
+- Added tests for recommendation diversity, weather, preferences, recent history, alternative selection and photo persistence. The personal data format and existing photos remain unchanged.
+
 ## 1.1.0 · 2026-12-17
 
 - Replaced illustrative packaging with 26 local edition-matched photographs and a gold botanical fallback. Preserved the existing layouts and colour themes.

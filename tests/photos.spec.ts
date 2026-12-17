@@ -15,6 +15,7 @@ const expectLoaded = async (p: Page, selector: string) => {
 test("licensed local variants match the edition and have valid image data", async ({
   page,
 }) => {
+  await page.clock.setFixedTime("2026-01-15T12:00:00");
   await page.goto("./");
   const ids = Object.keys(images);
   for (const id of ids) {
@@ -55,6 +56,7 @@ test("failed large image uses thumbnail and complete failure falls back to the e
   });
   const page = await context.newPage();
   await page.route("**/photos/dior-fahrenheit-toilette.webp", (r) => r.abort());
+  await page.clock.setFixedTime("2026-01-15T12:00:00");
   await page.goto("./");
   await expectLoaded(page, ".scene img");
   await expect(page.locator(".scene img")).toHaveAttribute("src", /-sm.webp$/);
@@ -71,6 +73,7 @@ test("failed large image uses thumbnail and complete failure falls back to the e
 test("saved local photos survive reload, backup, removal and restoration", async ({
   page,
 }) => {
+  await page.clock.setFixedTime("2026-01-15T12:00:00");
   await page.goto("./");
   await page.locator(".card").nth(1).locator("button").first().click();
   await click(page, "Edit");
@@ -109,21 +112,23 @@ test("saved local photos survive reload, backup, removal and restoration", async
   await click(page, "Close");
   await click(page, "Settings");
   page.once("dialog", (d) => d.accept());
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "locker.json",
-      mimeType: "application/json",
-      buffer: backup,
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "locker.json",
+    mimeType: "application/json",
+    buffer: backup,
+  });
   await expectLoaded(page, ".card:nth-child(2) img");
-  await click(page, "Next pick");
+  await page
+    .locator(".alternatives button")
+    .filter({ hasText: "Rococo for Men" })
+    .click();
   await expectLoaded(page, ".scene img");
 });
 test("offline originals, Discover thumbnails, detail, comparison and journal", async ({
   page,
   context,
 }) => {
+  await page.clock.setFixedTime("2026-01-15T12:00:00");
   await page.goto("./");
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;

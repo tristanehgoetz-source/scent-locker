@@ -23,7 +23,7 @@ Source references and unresolved facts belong in DATA_SOURCES.md. Leave unknown 
 
 ## Home
 
-Display current local date, time-aware greeting, optional free local weather, temperature, manual location and manual conditions. Check weather terms and attribute data. Offer quick occasions, today's recommendations, favourite spotlight, quick wear logging, recent history and personalized discovery. Consider favourites, ratings, note preferences, weather, temperature, occasion, intensity, indoor/outdoor setting, personal experience and optional rotation. Show every conventional choice with reasons. Never exclude on season or weather. Explain lighter application in warmth. Allow repeat choices without penalty unless rotation is enabled, default off. Prioritize enjoyment over compliments. Allow any selection and identify aftershaves separately.
+Display current local date, time-aware greeting, optional free local weather, temperature, manual location and manual conditions. Check weather terms and attribute data. Offer quick occasions, a primary recommendation and up to two suitable alternatives with individual reasons, favourite spotlight, quick wear logging, recent history and personalized discovery. Prioritize temperature, weather, season, occasion, scent characteristics, intensity and setting. Use recent wear history to distinguish similarly suitable options, with stronger rotation optional and off by default. Give favourites a modest bonus. Prioritize personal enjoyment over compliments. Keep all conventional choices available year-round through Adjust picks, explain lighter application in warmth and identify aftershaves separately.
 
 ## Locker
 

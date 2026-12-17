@@ -12,6 +12,7 @@ test.beforeEach(async ({ page: p }) => {
   p.on("pageerror", (e) => {
     throw e;
   });
+  await p.clock.setFixedTime("2026-01-15T12:00:00");
   await p.goto("./");
   await expect(p.locator("h1")).toBeVisible();
 });
@@ -46,8 +47,9 @@ test("starter editions, favourites, recommendations, manual temperature and unav
     "For after shaving",
   );
   await click("Close");
+  await expect(p.locator(".title")).toContainText("Rococo");
   await click("Next pick");
-  await expect(p.locator(".title")).not.toContainText("Fahrenheit");
+  await expect(p.locator(".title")).toContainText("Fahrenheit");
 });
 test("wear creation persists across closing, editing, insights, deleting and full backup restore", async ({
   page: p,
@@ -59,6 +61,7 @@ test("wear creation persists across closing, editing, insights, deleting and ful
   const base = p.url();
   await p.close();
   const page = await context.newPage();
+  await page.clock.setFixedTime("2026-01-15T12:00:00");
   await page.goto(base);
   const { tab, click, field } = tools(page);
   await tab("Journal");
@@ -251,6 +254,11 @@ test("offline and production worker upgrade retain data under a subdirectory", a
   await tab("Discover");
   await expect(p.locator("main")).toContainText("1,480 fragrances");
   await tab("Home");
+  await expect(p.locator(".title")).toContainText("Gold");
+  await p
+    .locator(".alternatives button")
+    .filter({ hasText: "Fahrenheit" })
+    .click();
   await expect(p.locator(".scene img")).toHaveJSProperty("complete", true);
   await context.setOffline(false);
   await request.get("/upgrade");

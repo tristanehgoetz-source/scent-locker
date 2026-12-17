@@ -40,7 +40,7 @@ To recover the local development history from the optional Git bundle, run `git 
 
 ## Everyday use
 
-- Home offers a suggestion and a carousel. Adjust picks shows every owned conventional fragrance and lists aftershaves separately. Set weather supports manual conditions, city search or an optional location fix. No location prompt appears on first launch.
+- Home shows today’s pick and up to two suitable alternatives. Tap an alternative to see it in the main panel. Recent wear helps choose between close matches. Settings can encourage extra rotation. Adjust picks lets you log any owned fragrance and lists aftershaves separately. Set weather supports manual conditions, city search or an optional location fix. No location prompt appears on first launch.
 - Open Locker → Add fragrance for a catalog search or a custom entry. Tap the heart to set a favourite. Open a profile to edit, track a bottle, view sources, compare, mark interest or log wear.
 - Open Locker → fragrance → Edit → Bottle photo to add a photo of your own. Choose a JPEG, PNG or WebP up to 24 MB, or HEIC/HEIF where supported. The app saves a local JPEG up to 800 px. Remove it in the same panel to restore the catalog photo or the gold leaf. The bundled photos and thumbnails are local files. See the profile and Settings → Library & credits for the original sources.
 - Try “woody without vanilla” or “similar to Fahrenheit” in Discover. Global Explore includes all categories. Personal picks use only the enabled, categorized subset. A budget is a personal reference. External search results require independent verification.

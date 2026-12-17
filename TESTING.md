@@ -13,6 +13,13 @@ npm test
 
 A compatible existing browser can be selected with `CHROME_PATH=/usr/bin/chromium npm test`. Tests start a localhost server on 4174 and exercise dist under /cabinet/ to simulate a project subdirectory. The test server changes a worker revision in memory for update tests. It never edits the deployment files. Use a fresh production build before rerunning.
 
+## 1.1.1 verification · 2026-12-17
+
+The production TypeScript and Vite build passed. **24 tests passed** in 53.5 seconds on Linux Chromium. The six new recommendation tests cover all three starter winners, suitability limits, weather and temperature units, seasonal and hemisphere differences, personal preferences, wear recency and decay, future dates, appropriate rotation, custom products, aftershaves and the Home controls. Existing image and wear tests use a fixed winter day for repeatable initial picks.
+
+- In a separate browser profile served under /scent-locker/, installed the previous gh-pages release (04c4359), attached a test image to Gold, logged a Fahrenheit wear and enabled higher contrast. Applied 1.1.1 through Settings. The complete IndexedDB record, revision and uploaded JPEG were unchanged. Gold became the main choice, displaying the saved photo both online and offline. An offline Journal check and all 54 cached photo assets were verified.
+- Reviewed mobile and desktop Home screenshots, including 31 °C and a winter day without a forecast. Checked that the buttons retain visible text as their accessible names. No physical iPhone test was performed.
+
 ## 1.1.0 verification · 2026-12-17
 
 TypeScript, production build and service worker generation passed. **18 tests passed** in 49.5 seconds under Linux Chromium. The original 14 continued to cover navigation, accessibility, persistence, stale writes, discovery, weather, wear history, Lab, backups and worker updates. A stale-tab test now accepts the native alert while its triggering click is pending.

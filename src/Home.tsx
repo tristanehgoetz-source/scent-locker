@@ -1,5 +1,5 @@
 import { matchPhoto } from "./photos";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CloudSun,
   ChevronRight,
@@ -28,6 +28,19 @@ import {
 } from "./ui";
 export function Picks() {
   const { items, d, weather, temp, prefs } = useApp();
+  const choices = daily(items, d, temp, weather);
+  const picks = choices.filter((r) => r.recommended);
+  const groups = [
+    { title: "Today’s pick", rows: picks.slice(0, 1) },
+    { title: "Alternatives", rows: picks.slice(1) },
+    { title: "Other fragrances", rows: choices.filter((r) => !r.recommended) },
+    {
+      title: "Aftershaves",
+      rows: items
+        .filter((i) => after(i.p))
+        .map(({ p }) => ({ p, why: "For after shaving" })),
+    },
+  ];
   return (
     <>
       <h2>Today’s options</h2>
@@ -60,25 +73,26 @@ export function Picks() {
           />
         </label>
       </div>
-      {daily(items, d, temp, weather).map(({ p, why }) => (
-        <div key={p.id}>
-          <Row p={p} why={why} action={<Log p={p} compact />} />
-        </div>
-      ))}
+      {groups.map(
+        ({ title, rows }) =>
+          rows.length > 0 && (
+            <section key={title} aria-label={title}>
+              <h3>{title}</h3>
+              {rows.map(({ p, why }) => (
+                <Row
+                  key={p.id}
+                  p={p}
+                  why={why}
+                  action={<Log p={p} compact />}
+                />
+              ))}
+            </section>
+          ),
+      )}
       <p>
-        Favourites, ratings, note preferences and enjoyment guide these
-        suggestions. Weather and season are gentle cues. Wear what you love.
+        Weather, season and occasion come first. Recent wears help break close
+        ties. Favourites get a small bonus. You can log any scent.
       </p>
-      {items
-        .filter((i) => after(i.p))
-        .map(({ p }) => (
-          <Row
-            key={p.id}
-            p={p}
-            why="For after shaving"
-            action={<Log p={p} compact />}
-          />
-        ))}
     </>
   );
 }
@@ -87,10 +101,15 @@ export function Home() {
     [idx, set] = useState(0);
   const date = new Date(),
     h = date.getHours(),
-    rank = daily(items, d, temp, weather),
-    pick = rank[idx % rank.length],
+    rank = daily(items, d, temp, weather, undefined, date).filter(
+      (r) => r.recommended,
+    ),
+    selected = rank[idx] ? idx : 0,
+    pick = rank[selected],
     fav = items.find((i) => i.fav),
     p = pick?.p;
+  const today = date.toDateString();
+  useEffect(() => set(0), [d, temp, weather, today]);
   const wc = tempOut(temp, d.prefs.unit),
     recs = suggest(pool, items, d).slice(0, 3);
   const owned = [...items].sort((a, b) => Number(b.fav) - Number(a.fav));
@@ -150,9 +169,9 @@ export function Home() {
           <div className="heroCopy">
             <small className="pick">
               <Sparkles />
-              {idx % rank.length === 0 ? "Today’s pick" : "Another option"}
+              {selected === 0 ? "Today’s pick" : "Alternative"}
             </small>
-            <div className="title">
+            <div className="title" aria-live="polite">
               <small>{p.brand}</small>
               <h2>{p.name}</h2>
               <div>{p.type}</div>
@@ -173,19 +192,22 @@ export function Home() {
             <div className="arrows">
               <button
                 aria-label="Previous pick"
-                onClick={() => set((idx + rank.length - 1) % rank.length)}
+                onClick={() => set((selected + rank.length - 1) % rank.length)}
               >
                 <ChevronLeft />
               </button>
               <div className="dots">
-                {rank.slice(0, 7).map((r, i) => (
+                {rank.map((r, i) => (
                   <i
                     key={r.p.id}
-                    className={i === (idx % rank.length) % 7 ? "selected" : ""}
+                    className={i === selected ? "selected" : ""}
                   />
                 ))}
               </div>
-              <button aria-label="Next pick" onClick={() => set(idx + 1)}>
+              <button
+                aria-label="Next pick"
+                onClick={() => set((selected + 1) % rank.length)}
+              >
                 <ChevronRight />
               </button>
             </div>
@@ -194,6 +216,11 @@ export function Home() {
       ) : (
         <Empty>
           <h2>Choose a daily fragrance</h2>
+          {items.some((i) => !after(i.p)) && (
+            <p>
+              No close match today. Adjust picks to choose from your locker.
+            </p>
+          )}
           <button className="primary" onClick={() => go("Discover")}>
             Explore fragrances
           </button>
@@ -234,6 +261,26 @@ export function Home() {
           Adjust picks
         </button>
       </div>
+      {rank.length > 1 && (
+        <section className="alternatives" aria-label="Other daily picks">
+          {rank.map(
+            ({ p, why }, index) =>
+              index !== selected && (
+                <button key={p.id} onClick={() => set(index)}>
+                  <Art p={p} thumbnail />
+                  <div>
+                    <small>
+                      {index === 0 ? "Today’s pick" : "Alternative"} · {p.brand}
+                    </small>
+                    <h3>{p.name}</h3>
+                    <span>{why}</span>
+                  </div>
+                  <ChevronRight />
+                </button>
+              ),
+          )}
+        </section>
+      )}
       <Section title="Your locker" link="View locker" on={() => go("Locker")} />
       <div className="cards">
         {owned.slice(0, 4).map((i) => (
