@@ -24,9 +24,11 @@ Open the localhost URL printed by Vite. Serving over HTTPS or localhost enables 
 
 ## Deploy to GitHub Pages
 
-**Prebuilt option.** Unzip the Pages download. Place the files directly in the root of a dedicated repository, including index.html, sw.js, manifest.webmanifest, NOTICE.txt, .nojekyll, the icons, images and assets directory. Commit to main. Under Settings → Pages, choose Deploy from a branch, main and / (root), then Save. The repository's published URL should end in a slash. No build step is needed for this option.
+**Deploy the prepared release.** In Settings → Pages, set Source to Deploy from a branch, select `gh-pages` and `/ (root)`, then Save. This branch contains the tested static build with the service worker, manifest, fonts, notices and photos. The `main` branch holds source code and needs a build step. The prebuilt branch stays on that release until you replace its files or switch the Pages source.
 
-**Source option.** Use a dedicated repository with package.json and .github at the root. Enable Settings → Pages → GitHub Actions. Push to main or run Publish Scent Locker manually in Actions. The included workflow builds, tests and uploads only dist. Enable Pages before running the workflow. The static build also supports a subdirectory such as /scent-locker/ because paths are relative and navigation uses hashes.
+**Automatically deploy future updates.** Choose Settings → Pages → GitHub Actions. Under Actions → Publish Scent Locker, select Run workflow on `main`. Each subsequent push to `main` builds and tests the project and publishes only `dist` when Pages uses GitHub Actions. While Pages is disabled or configured for a branch, the workflow builds and tests without changing the site.
+
+**Using a standalone Pages ZIP.** Extract all contents including `.nojekyll` at the root of a dedicated publishing branch. Select that branch and `/ (root)` in Pages settings. No build step is required. The published URL should end in a slash. Relative paths and hash navigation support project URLs such as `/scent-locker/`.
 
 To recover the local development history from the optional Git bundle, run `git clone scent-locker.bundle scent-locker`. The source ZIP is a plain snapshot. Neither archive contains private browser records. Do not commit exported personal backups.
 
